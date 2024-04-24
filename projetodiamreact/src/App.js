@@ -3,7 +3,7 @@ import './App.css';
 
 function App() {
   return (
-    <h1 class=" first-letter:font-bold">Olá Mundo</h1>
+    <h1 class=" font-sans">Olá Mundo</h1>
   );
 }
 
