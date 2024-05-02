@@ -4,6 +4,6 @@ from . import views
 app_name = 'api'
 urlpatterns = [
     path('', views.APIOverview, name="api"),
-    path('users/', views.utilizadores, name="users"),
-    path('products/', views.produtos, name="products"),
+    path('login/', views.loginView, name="login"),
+    path('register/', views.registerView, name="register"),
 ]
