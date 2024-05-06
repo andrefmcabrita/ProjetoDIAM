@@ -41,7 +41,6 @@ const LoginModal = () => {
 
     const handleLogin = async () => {
         try {
-            // Make a POST request to the django rest api
             const formData = new FormData();
             formData.append("username", username);
             formData.append("password", password);
@@ -49,6 +48,7 @@ const LoginModal = () => {
                 method: "post",
                 url: URL_OPTIONS,
                 data: formData,
+                withCredentials: true,
             });
             console.log(response);
         } catch (error) {

@@ -15,6 +15,7 @@ def APIOverview(request):
     return HttpResponse("API BASE POINT") 
 
 @api_view(['POST'])
+@csrf_exempt
 def loginView(request):
     logging.debug(request.POST)
     username = request.POST.get('username')
@@ -22,11 +23,10 @@ def loginView(request):
     
     user = authenticate(username=username, password=password)
     if user is not None:
+        # Login and save the user in the session
         login(request, user)
-        logging.debug("User logged in")
-        return Response("Login successful", status=status.HTTP_200_OK)
+        return Response({"username": user.get_username()}, status=status.HTTP_200_OK)
     else:
-        logging.debug("User not logged in")
         return Response("Login failed", status=status.HTTP_403_FORBIDDEN)
     
 @api_view(['POST'])
