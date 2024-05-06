@@ -2,7 +2,7 @@ import React, { useState, useRef } from "react";
 import axios from "axios";
 
 const LoginModal = () => {
-    const URL_OPTIONS = "http://localhost:8000/api/login";
+    const URL_OPTIONS = "http://127.0.0.1:8000/api/user/login/";
     const [showModal, setShowModal] = useState(false);
     const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
@@ -41,10 +41,16 @@ const LoginModal = () => {
 
     const handleLogin = async () => {
         try {
-            const response = await axios.post(URL_OPTIONS, {
-                username,
-                password,
+            // Make a POST request to the django rest api
+            const formData = new FormData();
+            formData.append("username", username);
+            formData.append("password", password);
+            const response = await axios({
+                method: "post",
+                url: URL_OPTIONS,
+                data: formData,
             });
+            console.log(response);
         } catch (error) {
             console.error(error);
         }
@@ -54,7 +60,7 @@ const LoginModal = () => {
         <>
             <button
                 ref={divRef}
-                onClick={() => setShowModal(true)}
+                onClick={() => { if (!showModal) setShowModal(true); else setShowModal(false); }}
                 onMouseMove={handleMouseMove}
                 onFocus={handleFocus}
                 onBlur={handleBlur}
@@ -72,14 +78,14 @@ const LoginModal = () => {
                 Login
             </button>
             {showModal && (
-                <div className="absolute top-36 left-1/2 -translate-x-1/2 z-50 rounded-xl w-1/3 h-1/2 content-center shadow-2xl border border-gray-800 bg-gradient-to-r from-black to-gray-950 p-4">
+                <div className="absolute top-36 left-1/2 -translate-x-1/2 z-50 rounded-xl w-96 h-96 content-center shadow-2xl border border-gray-800 bg-gradient-to-r from-black to-gray-950 p-4">
                     <div className="flex flex-col items-center content-between w-full h-full">
                         <button onClick={() => setShowModal(false)} className="bg-gray-800 hover:bg-gray-900 text-white font-bold py-2 px-4 rounded-md ml-auto mb-auto"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-6 h-6">
                             <path strokeLinecap="round" strokeLinejoin="round" d="M6 18 18 6M6 6l12 12" />
                         </svg>
                         </button>
                         <h2 className="text-center text-2xl font-medium text-gray-50 sm:text-4xl py-8 items-center">Login</h2>
-                        <form className="flex flex-col items-center space-y-4 pb-12">
+                        <form className="flex flex-col items-center space-y-4 pb-16">
                             <input
                                 type="text"
                                 id="username"
