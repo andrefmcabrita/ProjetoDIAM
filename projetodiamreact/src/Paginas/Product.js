@@ -10,9 +10,10 @@ function Products() {
       <div className="relative h-full w-full bg-slate-950">
         <Header />
         <DropDown />
-        <Content />
         <Footer />
       </div>
     </>
   );
 }
+
+export default Products;

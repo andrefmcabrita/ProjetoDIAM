@@ -1,5 +1,6 @@
 from rest_framework.decorators import api_view
 from django.views.decorators.csrf import csrf_exempt
+import time
 from rest_framework.response import Response
 from rest_framework import status
 from django.shortcuts import render
@@ -25,6 +26,7 @@ def loginView(request):
     if user is not None:
         # Login and save the user in the session
         login(request, user)
+        request.session["ola"] = "ola"
         return Response({"username": user.get_username()}, status=status.HTTP_200_OK)
     else:
         return Response("Login failed", status=status.HTTP_403_FORBIDDEN)
@@ -48,6 +50,10 @@ def logoutView(request):
 
 @api_view(['GET'])
 def getUser(request):
+    if "ola" in request.session:
+        logging.debug(request.session["ola"])
+    else:
+        logging.debug("ola not in session")
     logging.debug(request.user)
     if request.user.is_anonymous:
         return Response("User not logged in", status=status.HTTP_401_UNAUTHORIZED)
