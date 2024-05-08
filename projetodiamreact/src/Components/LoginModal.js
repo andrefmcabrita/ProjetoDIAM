@@ -78,7 +78,7 @@ const LoginModal = () => {
                 Login
             </button>
             {showModal && (
-                <div className="absolute top-36 left-1/2 -translate-x-1/2 z-50 rounded-xl w-96 h-96 content-center shadow-2xl border border-gray-800 bg-gradient-to-r from-black to-gray-950 p-4">
+                <div className="fixed top-36 left-1/2 -translate-x-1/2 z-50 rounded-xl w-96 h-96 content-center shadow-2xl border border-gray-800 bg-gradient-to-r from-black to-gray-950 p-4">
                     <div className="flex flex-col items-center content-between w-full h-full">
                         <button onClick={() => setShowModal(false)} className="bg-gray-800 hover:bg-gray-900 text-white font-bold py-2 px-4 rounded-md ml-auto mb-auto"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-6 h-6">
                             <path strokeLinecap="round" strokeLinejoin="round" d="M6 18 18 6M6 6l12 12" />

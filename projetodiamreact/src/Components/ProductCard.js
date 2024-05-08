@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react';
 
-const ProductCard = ({data}) => {
+const ProductCard = ({ data }) => {
     const divRef = useRef(null);
     const [isFocused, setIsFocused] = useState(false);
     const [position, setPosition] = useState({ x: 0, y: 0 });
@@ -51,8 +51,8 @@ const ProductCard = ({data}) => {
                 }}
             />
             <div className='flex-col-1 w-full'>
-            <img src='https://via.placeholder.com/200' alt='Product' className='w-full h-full object-cover rounded-md' />
-            <p class="text-2xl font-semibold text-white text-center pt-2">{data}</p>
+                <img src='https://via.placeholder.com/200' alt='Product' className='w-full h-full object-cover rounded-md' />
+                <p class="text-2xl font-semibold text-white text-center pt-2">{data}</p>
             </div>
         </div>
     );

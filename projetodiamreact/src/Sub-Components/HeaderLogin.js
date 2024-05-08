@@ -2,6 +2,7 @@ import React from 'react';
 import LoginModal from '../Components/LoginModal';
 import RegisterModal from '../Components/RegisterModal';
 import SearchBar from '../Components/SearchBar';
+import DropDown from '../Components/DropDown';
 
 const Header = () => {
     return (
@@ -11,10 +12,6 @@ const Header = () => {
                 <div className="flex items-center justify-between space-x-2 w-1/3">
                     <SearchBar />
                     <DropDown />
-                    <div className="flex items-center space-x-2">
-                    <LoginModal />
-                    <RegisterModal />
-                    </div>
                 </div>
             </div>
         </header>
