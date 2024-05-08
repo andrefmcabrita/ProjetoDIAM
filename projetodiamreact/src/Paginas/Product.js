@@ -1,6 +1,6 @@
-import Header from "./Header";
-import Footer from "./Footer";
-import DropDown from "./Components/DropDown";
+import Header from "../Sub-Components/Header";
+import Footer from "../Sub-Components/Footer";
+import DropDown from "../Components/DropDown";
 import axios from "axios";
 import { useState, useEffect } from "react";
 

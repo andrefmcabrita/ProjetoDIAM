@@ -1,10 +1,10 @@
 import logo from './logo.svg';
 import React, { useState, useEffect } from 'react';
-import './Header.js';
-import Header from './Header';
-import ProductCard from './Components/ProductCard.js';
-import Footer from './Footer';
-import DropDown from './Components/DropDown';
+import '../Sub-Components/Header.js';
+import Header from '../Sub-Components/Header.js';
+import ProductCard from '../Components/ProductCard.js';
+import Footer from '../Sub-Components/Footer.js';
+import DropDown from '../Components/DropDown.js';
 import axios from 'axios';
 
 function Home() {
