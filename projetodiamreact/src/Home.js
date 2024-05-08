@@ -4,6 +4,7 @@ import './Header.js';
 import Header from './Header';
 import ProductCard from './Components/ProductCard.js';
 import Footer from './Footer';
+import DropDown from './Components/DropDown';
 import axios from 'axios';
 
 function Home() {
@@ -11,6 +12,7 @@ function Home() {
     <>
       <div className="relative h-full w-full bg-slate-950">
         <Header />
+        <DropDown />
         <Content />
         <Footer />
       </div>

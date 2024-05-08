@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react';
 
-const ProductCard = ({ data }) => {
+const ProductCard = ({data}) => {
     const divRef = useRef(null);
     const [isFocused, setIsFocused] = useState(false);
     const [position, setPosition] = useState({ x: 0, y: 0 });
