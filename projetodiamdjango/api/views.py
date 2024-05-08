@@ -15,13 +15,13 @@ def APIOverview(request):
     return HttpResponse("API BASE POINT") 
 
 @api_view(['POST'])
-@csrf_exempt
 def loginView(request):
     logging.debug(request.POST)
     username = request.POST.get('username')
     password = request.POST.get('password')
     
     user = authenticate(username=username, password=password)
+
     if user is not None:
         # Login and save the user in the session
         login(request, user)

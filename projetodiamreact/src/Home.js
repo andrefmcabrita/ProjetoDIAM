@@ -23,7 +23,7 @@ function Content() {
   useEffect(() => {
     try {
       getCurrentUser().then((response) => {
-        setCurrentUser(response.response.data);
+        setCurrentUser(response.data);
       });
     } catch (error) {
       console.error(error);
