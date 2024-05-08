@@ -9,6 +9,11 @@ import DropDown from '../Components/DropDown.js';
 import axios from 'axios';
 
 function Home() {
+
+  useEffect(() => {
+    document.title = "Market";
+  }, []);
+
   return (
     <>
       <div className="relative h-full w-full bg-slate-950">
