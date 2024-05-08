@@ -1,7 +1,7 @@
 import React from 'react';
-import LoginModal from './Components/LoginModal';
-import RegisterModal from './Components/RegisterModal';
-import SearchBar from './Components/SearchBar';
+import LoginModal from '../Components/LoginModal';
+import RegisterModal from '../Components/RegisterModal';
+import SearchBar from '../Components/SearchBar';
 
 const Header = () => {
     return (
@@ -10,6 +10,7 @@ const Header = () => {
                 <h1 className="text-white text-2xl font-bold">Market</h1>
                 <div className="flex items-center justify-between space-x-2 w-1/3">
                     <SearchBar />
+                    <DropDown />
                     <div className="flex items-center space-x-2">
                     <LoginModal />
                     <RegisterModal />
