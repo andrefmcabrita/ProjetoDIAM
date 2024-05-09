@@ -36,7 +36,7 @@ const SearchBar = () => {
   
     return (
       <>
-        <div className='relative w-1/2'>
+        <div className='relative w-full'>
           <input
             onMouseMove={handleMouseMove}
             onFocus={handleFocus}

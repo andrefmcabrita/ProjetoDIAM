@@ -1,6 +1,8 @@
 import React, { useState, useRef } from "react";
 import axios from "axios";
 
+axios.defaults.withCredentials = true;
+
 const LoginModal = () => {
     const URL_OPTIONS = "http://127.0.0.1:8000/api/user/login/";
     const [showModal, setShowModal] = useState(false);
@@ -39,18 +41,20 @@ const LoginModal = () => {
         setOpacity(0);
     };
 
-    const handleLogin = async () => {
+    const handleLogin = async (e) => {
         try {
+            e.preventDefault();
             const formData = new FormData();
             formData.append("username", username);
             formData.append("password", password);
-            const response = await axios({
+            const response = axios({
                 method: "post",
                 url: URL_OPTIONS,
                 data: formData,
-                withCredentials: true,
+            }).then((response) => {
+                console.log(response);
+                window.location.reload();
             });
-            console.log(response);
         } catch (error) {
             console.error(error);
         }
@@ -85,26 +89,16 @@ const LoginModal = () => {
                         </svg>
                         </button>
                         <h2 className="text-center text-2xl font-medium text-gray-50 sm:text-4xl py-8 items-center">Login</h2>
-                        <form className="flex flex-col items-center space-y-4 pb-16">
-                            <input
-                                type="text"
-                                id="username"
-                                name="username"
-                                placeholder="Username"
-                                value={username}
-                                onChange={(e) => setUsername(e.target.value)}
-                                className="bg-gray-700 border-gray-600 placeholder-gray-400 text-white focus:ring-blue-500 focus:border-blue-500 rounded-md px-2 py-1"
-                            />
-                            <input
-                                type="password"
-                                id="password"
-                                name="password"
-                                placeholder="Password"
-                                value={password}
-                                onChange={(e) => setPassword(e.target.value)}
-                                className="bg-gray-700 border-gray-600 placeholder-gray-400 text-white focus:ring-blue-500 focus:border-blue-500 rounded-md px-2 py-1"
-                            />
-                            <button onClick={handleLogin} className="bg-gray-800 hover:bg-gray-900 text-white font-bold py-2 px-4 rounded-md">Login</button>
+                        <form onSubmit={handleLogin} className="flex flex-col items-center w-full" action="">
+                            <div className="flex flex-col w-full">
+                                <label htmlFor="username" className="text-gray-300">Username</label>
+                                <input type="text" id="username" name="username" className="bg-gray-800 text-gray-300 border border-gray-800 rounded-md w-full p-2" onChange={(e) => setUsername(e.target.value)} />
+                            </div>
+                            <div className="flex flex-col w-full">
+                                <label htmlFor="password" className="text-gray-300">Password</label>
+                                <input type="password" id="password" name="password" className="bg-gray-800 text-gray-300 border border-gray-800 rounded-md w-full p-2" onChange={(e) => setPassword(e.target.value)} />
+                            </div>
+                            <button type="submit" className="bg-gray-800 hover:bg-gray-900 text-white font-bold py-2 px-4 rounded-md mt-4">Login</button>
                         </form>
                     </div>
                 </div>

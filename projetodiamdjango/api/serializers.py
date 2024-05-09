@@ -4,6 +4,11 @@ from django.contrib.auth.models import User
 
 class UtilizadorSerializer(serializers.ModelSerializer):
     class Meta:
+        model = Utilizador
+        fields = '__all__'
+
+class UserSerializer(serializers.ModelSerializer):
+    class Meta:
         model = User
         fields = '__all__'
 

@@ -1,0 +1,38 @@
+import React, { useState, useEffect } from 'react';
+import axios from 'axios';
+
+import Content from '../Sections/Content.js';
+import { HeaderLogin, HeaderAnonymous } from '../Sections/Header.js';
+import Footer from '../Sections/Footer.js';
+
+function Home() {
+
+  const [isLogged, setIsLogged] = useState(false);
+
+const isUserLoggedIn = async () => {
+  try {
+    const response = await axios.get('http://127.0.0.1:8000/api/user/');
+    if (response.data.isLogged) {
+      setIsLogged(true);
+    }
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+useEffect(() => {
+  isUserLoggedIn();
+}, []);
+
+return (
+  <>
+    <div className="relative h-full w-full bg-slate-950">
+      {isLogged ? <HeaderAnonymous /> : <HeaderLogin />}
+      <Content />
+      <Footer />
+    </div>
+  </>
+);
+}
+
+export default Home;

@@ -1,8 +1,7 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import './index.css';
-import Product from './Paginas/Product.js';
-import Home from './Paginas/Home.js';   
+import Home from './Pages/Home.js';   
 import reportWebVitals from './reportWebVitals';
 
 const root = ReactDOM.createRoot(document.getElementById('root'));

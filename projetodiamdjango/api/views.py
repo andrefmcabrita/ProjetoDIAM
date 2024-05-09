@@ -8,7 +8,7 @@ from django.contrib.auth.models import User
 from django.contrib.auth import authenticate, login, logout
 from django.http import HttpResponse
 from .models import Utilizador, Produto, Avaliacao
-from .serializers import ProdutoSerializer, UtilizadorSerializer
+from .serializers import ProdutoSerializer, UserSerializer, UtilizadorSerializer
 import logging
 # Create your views here.
 
@@ -26,7 +26,6 @@ def loginView(request):
     if user is not None:
         # Login and save the user in the session
         login(request, user)
-        #request.session["ola"] = "ola"
         logging.debug("logou")
         return Response({"username": user.get_username()}, status=status.HTTP_200_OK)
     else:
@@ -52,8 +51,15 @@ def logoutView(request):
 @api_view(['GET'])
 def getUser(request):
     if request.user.is_anonymous:
-        return Response("User not logged in", status=status.HTTP_401_UNAUTHORIZED)
+        return Response({"isLogged": False,"data":"User not logged in"}, status=status.HTTP_401_UNAUTHORIZED)
     else:
         user = request.user
-        serializer = UtilizadorSerializer(user)
-        return Response(serializer.data, status=status.HTTP_200_OK)
+        serializer = UserSerializer(user)
+        logging.debug(request.user)
+        return Response({"isLogged": True,"data":serializer.data}, status=status.HTTP_200_OK)
+    
+@api_view(['GET'])
+def getUserDetails(request):
+    user = Utilizador.objects.get(user=request.user)
+    serializer = UtilizadorSerializer(user)
+    return Response(serializer.data, status=status.HTTP_200_OK)
