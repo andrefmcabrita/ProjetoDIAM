@@ -1,12 +1,11 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import './index.css';
-import Home from './Pages/Home.js';
-import Product from './Pages/Product.js';
+import Home from './Home.js';
 import reportWebVitals from './reportWebVitals';
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
-root.render(<Product />);
+root.render(<Home />);
 
 
 // If you want to start measuring performance in your app, pass a function

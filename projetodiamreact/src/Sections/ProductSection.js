@@ -24,15 +24,10 @@ function ProductDescription() {
 function ProductBuy() {
     return (
         <>
-
             <div //className="relative h-full w-full bg-slate-950"
                 classname='fixed right-1/4 top-1/2 transform flex flex-col h-32 w-32 items-center justify-end overflow-hidden rounded-xl border border-gray-800 bg-gradient-to-r from-black to-gray-950 px-4 py-4 shadow-2xl'
             >
                 <BigProductCard />
-            </div>
-            <div title='Preco&AvaliacaoMedia'>
-                <p className="text-3xl font-medium text-gray-50 sm:text-1xl py-8">Preco</p>
-                <p className="text-3xl font-medium text-gray-50 sm:text-1xl py-8">Avaliacao Media</p>
             </div>
         </>
     );

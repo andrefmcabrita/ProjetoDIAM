@@ -1,6 +1,9 @@
 import React, { useRef, useState } from 'react';
+import axios from 'axios';
+
 
 const ProductCard = ({ data }) => {
+    const URL_OPTIONS = "http://127.0.0.1:8000/api/product/clicked/";
     const divRef = useRef(null);
     const [isFocused, setIsFocused] = useState(false);
     const [position, setPosition] = useState({ x: 0, y: 0 });
@@ -33,6 +36,10 @@ const ProductCard = ({ data }) => {
         setOpacity(0);
     };
 
+    const handleClick = async (e) => {
+        // Atualizar variável global pra atualizar a página para Producto
+    };
+
     return (
         <div
             ref={divRef}
@@ -41,6 +48,7 @@ const ProductCard = ({ data }) => {
             onBlur={handleBlur}
             onMouseEnter={handleMouseEnter}
             onMouseLeave={handleMouseLeave}
+            onClick={handleClick}
             className='relative flex h-full w-full items-center justify-center overflow-hidden rounded-xl border border-gray-800 bg-gradient-to-r from-black to-gray-950 px-4 py-4 shadow-2xl hover:cursor-pointer'
         >
             <div

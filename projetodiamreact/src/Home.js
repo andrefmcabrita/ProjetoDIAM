@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 
-import Content from '../Sections/Content.js';
-import { HeaderLogin, HeaderAnonymous } from '../Sections/Header.js';
-import Footer from '../Sections/Footer.js';
+import Content from './Sections/Content.js';
+import { HeaderLogin, HeaderAnonymous } from './Sections/Header.js';
+import Footer from './Sections/Footer.js';
 
 function Home() {
 
@@ -26,9 +26,14 @@ function Home() {
 
   return (
     <>
-      <div className="relative h-full w-full bg-slate-950">
+      <div title='Header' className="relative h-full w-full bg-slate-950">
         {isLogged ? <HeaderAnonymous /> : <HeaderLogin />}
+      </div>
+      <div title='Main' className="relative h-full w-full bg-slate-950">
         <Content />
+        !-- Conteúdo da página que muda consoante as variáveis globais -!
+      </div>
+      <div title='Footer' className="relative h-full w-full bg-slate-950">
         <Footer />
       </div>
     </>
