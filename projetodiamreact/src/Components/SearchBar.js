@@ -47,7 +47,7 @@ const SearchBar = () => {
             placeholder='Search for products...'
             type='text'
             name='search'
-            className='h-10 w-full cursor-default rounded-md border border-gray-800 bg-gray-950 p-3.5 text-gray-100 transition-colors duration-500 placeholder:select-none  placeholder:text-gray-500 focus:border-[#8678F9] focus:outline-none'
+            className='h-10 w-full cursor-text rounded-md border border-gray-800 bg-gray-950 p-3.5 text-gray-100 transition-colors duration-500 placeholder:select-none  placeholder:text-gray-500 focus:border-[#8678F9] focus:outline-none'
           />
           <input
             ref={divRef}
