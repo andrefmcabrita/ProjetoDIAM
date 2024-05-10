@@ -43,7 +43,7 @@ const ProductCard = ({ data }) => {
             onMouseLeave={handleMouseLeave}
             //className='relative flex h-full w-full items-center justify-center overflow-hidden rounded-xl border border-gray-800 bg-gradient-to-r from-black to-gray-950 px-4 py-4 shadow-2xl'
             //className='relative flex flex-col h-32 w-32 items-center justify-center overflow-hidden rounded-xl border border-gray-800 bg-gradient-to-r from-black to-gray-950 px-4 py-4 shadow-2xl ml-auto'
-            className='absolute right-1/4 top-1/2 transform flex flex-col h-32 w-32 items-center justify-center overflow-hidden rounded-xl border border-gray-800 bg-gradient-to-r from-black to-gray-950 px-4 py-4 shadow-2xl'
+            className='absolute right-1/4 top-1/4 transform flex flex-col h-64 w-64 items-center justify-center overflow-hidden rounded-xl border border-gray-800 bg-gradient-to-r from-black to-gray-950 px-4 py-4 shadow-2xl'
         >
             <div
                 className='pointer-events-none absolute -inset-px opacity-0 transition duration-300'

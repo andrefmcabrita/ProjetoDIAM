@@ -1,8 +1,8 @@
+import { HeaderLogin, HeaderAnonymous } from '../Sections/Header.js';
 import Footer from "../Sections/Footer";
-import ProductBuy from "../Sections/ProductBuy";
+import { ProductBuy, ProductDescription } from "../Sections/ProductBuy";
 import { useState, useEffect } from "react";
 import axios from "axios";
-import { HeaderLogin, HeaderAnonymous } from '../Sections/Header.js';
 
 
 function Product() {
@@ -28,7 +28,10 @@ function Product() {
     <>
       <div className="relative h-full w-full bg-slate-950">
         {isLogged ? <HeaderAnonymous /> : <HeaderLogin />}
-        <ProductBuy/>
+        <body className="bg-slate-950">
+          <ProductDescription />
+        </body>
+        <ProductBuy />
         <Footer />
       </div>
     </>
