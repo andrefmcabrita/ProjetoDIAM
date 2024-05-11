@@ -63,3 +63,15 @@ def getUserDetails(request):
     user = Utilizador.objects.get(user=request.user)
     serializer = UtilizadorSerializer(user)
     return Response(serializer.data, status=status.HTTP_200_OK)
+
+@api_view(['POST'])
+def createProduct(request):
+    name = request.POST.get('name')
+    description = request.POST.get('description')
+    price = request.POST.get('price')
+    category = request.POST.get('category')
+    link = request.POST.get('link')
+    stock = request.POST.get('stock')
+    produto = Produto(nome=name, descricao=description, preco=price, categoria=category, stock = stock, link = link)
+    produto.save()
+    return Response("Product created", status=status.HTTP_201_CREATED)

@@ -6,7 +6,14 @@ function classNames(...classes) {
   return classes.filter(Boolean).join(' ')
 }
 
-export default function Dropdown() {
+// funcao de onClick para trocar de "páginas"?????
+
+export default function Dropdown({ section2, change2 }) {
+
+  const changePage = () => {
+    const newPage = "product";
+    change2(newPage);
+  }
 
   const logout = () => {
     try {
@@ -18,8 +25,6 @@ export default function Dropdown() {
       console.error(error);
     }
   }
-
-
 
   return (
     <Menu as="div" className="relative inline-block text-center">
@@ -57,6 +62,20 @@ export default function Dropdown() {
               {({ active }) => (
                 <a
                   href="#"
+                  className={classNames(
+                    active ? 'bg-gray-100 text-gray-900' : 'text-gray-700',
+                    'block px-4 py-2 text-sm'
+                  )}
+                >
+                  Encomendas
+                </a>
+              )}
+            </Menu.Item>
+            <Menu.Item>
+              {({ active }) => (
+                <a
+                  href="#"
+                  onClick={changePage}
                   className={classNames(
                     active ? 'bg-gray-100 text-gray-900' : 'text-gray-700',
                     'block px-4 py-2 text-sm'
