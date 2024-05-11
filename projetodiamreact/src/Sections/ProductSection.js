@@ -1,36 +1,18 @@
-import BigProductCard from '../Components/BigProductCard';
+import SingleProduct from '../Components/SingleProduct';
+import ProductCard from '../Components/ProductCard';
 import axios from 'axios';
 import { useState, useEffect } from 'react';
 import React from 'react';
 
-function ProductDescription() {
+function Product() {
     return (
-        <main>
-            <div className="flex flex-col items-start">
-                <div title='Produto&Categoria'>
-                    <p className="text-2xl font-medium text-gray-50 sm:text-2xl py-8">Product Name</p>
-                </div>
-                <div title='Preco'>
-                    <p className="text-3xl font-medium text-gray-50 sm:text-1xl py-8">Preco</p>
-                </div>
-                <div title='Vendedor'>
-                    <p className="text-3xl font-medium text-gray-50 sm:text-1xl py-2">Vendedor</p>
-                </div>
+        <main className='mx-auto py-16 flex flex-row row-auto justify-around content-center'>
+            <div className='grid grid-cols-1 gap-4 mx-12 h-80 w-fit'>
+                <SingleProduct data='Product 1' />
             </div>
         </main>
     );
 }
 
-function ProductBuy() {
-    return (
-        <>
-            <div //className="relative h-full w-full bg-slate-950"
-                classname='fixed right-1/4 top-1/2 transform flex flex-col h-32 w-32 items-center justify-end overflow-hidden rounded-xl border border-gray-800 bg-gradient-to-r from-black to-gray-950 px-4 py-4 shadow-2xl'
-            >
-                <BigProductCard />
-            </div>
-        </>
-    );
-}
 
-export { ProductBuy, ProductDescription };
+export default Product;
