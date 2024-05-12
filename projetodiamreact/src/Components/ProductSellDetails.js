@@ -146,12 +146,12 @@ function ProductSellDetails(data) {
           </div>
           <div className="flex flex-row text-center py-2">
             <Link to="/">
-            <button
-              onClick={handleProductSubmit}
-              className="transition-background whitespace-nowrap inline-flex h-10 items-center justify-center rounded-md border border-gray-800 bg-gradient-to-r from-gray-100 via-[#c7d2fe] to-[#8678f9] bg-[length:200%_200%] bg-[0%_0%] px-6 font-medium text-gray-950 duration-500 hover:bg-[100%_200%] focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-offset-2 focus:ring-offset-gray-50"
-            >
-              Set on sale
-            </button>
+              <button
+                onClick={handleProductSubmit}
+                className="transition-background whitespace-nowrap inline-flex h-10 items-center justify-center rounded-md border border-gray-800 bg-gradient-to-r from-gray-100 via-[#c7d2fe] to-[#8678f9] bg-[length:200%_200%] bg-[0%_0%] px-6 font-medium text-gray-950 duration-500 hover:bg-[100%_200%] focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-offset-2 focus:ring-offset-gray-50"
+              >
+                Set on sale
+              </button>
             </Link>
           </div>
         </div>

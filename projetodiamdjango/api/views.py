@@ -10,6 +10,7 @@ from django.contrib.auth import authenticate, login, logout
 from django.http import HttpResponse
 from .models import Utilizador, Produto, Avaliacao
 from .serializers import ProdutoSerializer, UserSerializer, UtilizadorSerializer
+import json
 # Create your views here.
 
 def APIOverview(request):
@@ -58,6 +59,19 @@ def getUser(request):
         logging.debug(request.user)
         return Response({"isLogged": True,"data":serializer.data}, status=status.HTTP_200_OK)
     
+@api_view(['PUT'])
+def updateUser(request):
+    user = Utilizador.objects.get(user=request.user)
+    logging.debug(request.POST)
+    if request.POST.get('name') != None and request.POST.get('name') != "":
+        user.nome = request.POST.get('name')
+    if request.POST.get('email') != None and request.POST.get('email') != "":
+        user.email = request.POST.get('email')
+    if request.POST.get('birthdate') != None and request.POST.get('birthdate') != "":
+        user.data_nascimento = request.POST.get('birthdate')
+    user.save()
+    return Response("User updated", status=status.HTTP_200_OK)
+    
 @api_view(['GET'])
 def getUserDetails(request):
     user = Utilizador.objects.get(user=request.user)
@@ -73,12 +87,19 @@ def getUserProducts(request):
 
 @api_view(['POST'])
 @csrf_exempt
+def getCart(request):
+    carrinho = json.loads(request.POST.get("cart"))
+    produtos = Produto.objects.all()
+    for produto in produtos:
+        if produto.id not in carrinho:
+            produtos = produtos.exclude(id=produto.id)
+    serializer = ProdutoSerializer(produtos, many=True)
+    return Response(serializer.data, status=status.HTTP_200_OK)
+
+@api_view(['POST'])
+@csrf_exempt
 def createProduct(request):
     logging.debug(request.POST)
-    # Generate a id for the product using the name, description and seller
-    #ok = request.POST.get('name') + request.POST.get('description') + request.POST.get('seller')
-    #id = hashlib.md5(ok.encode()).hexdigest()
-    #id = ''.join([i for i in id if not i.isalpha()])
     name = request.POST.get('name')
     description = request.POST.get('description')
     price = request.POST.get('price')
@@ -118,7 +139,6 @@ def deleteProduct(request, product):
 @api_view(['PUT'])
 def updateProduct(request, product):
     try:
-        # Get the product with the id passed in the url
         idDB = product
         logging.debug(request.POST)
         produto = Produto.objects.get(id=idDB)

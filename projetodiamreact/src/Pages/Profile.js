@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import axios from "axios";
 import { HeaderLoggedIn, HeaderAnonymous } from "../Sections/Header";
 import Footer from "../Sections/Footer";
-
+import UserUpdate from "../Sections/UserUpdate";
 
 function Profile() {
 
@@ -49,12 +49,8 @@ function Profile() {
             </div>
             <div title='Main' className="py-16 px-8 flex relative h-auto w-full bg-slate-950 justify-center">
                 <div className="flex flex-col items-center justify-center">
-                    <h1 className="text-4xl font-bold text-white">Perfil</h1>
-                    <div className="flex flex-col items-center justify-center bg-gray-800 p-4 rounded-xl w-1/2">
-                        <img src={user.avatar} alt="avatar" className="w-32 h-auto rounded-full" />
-                        <h2 className="text-2xl font-semibold text-white">{user.username}</h2>
-                        <h3 className="text-lg font-semibold text-white">{user.email}</h3>
-                    </div>
+                    <h1 className="text-4xl font-bold text-white py-8">Perfil</h1>
+                    <UserUpdate />
                 </div>
             </div>
             <div title='Footer' className="relative h-full w-full bg-slate-950">

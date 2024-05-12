@@ -36,10 +36,6 @@ const ProductCard = ({ data }) => {
         setOpacity(0);
     };
 
-    const handleClick = async (e) => {
-        // Atualizar variável global pra atualizar a página para Producto
-    };
-
     return (
         <div
             ref={divRef}
@@ -48,7 +44,6 @@ const ProductCard = ({ data }) => {
             onBlur={handleBlur}
             onMouseEnter={handleMouseEnter}
             onMouseLeave={handleMouseLeave}
-            onClick={handleClick}
             className='relative flex h-full w-full items-center justify-center overflow-hidden rounded-xl border border-gray-800 bg-gradient-to-r from-black to-gray-950 px-4 py-4 shadow-2xl hover:cursor-pointer'
         >
             <Link to={{pathname: `/product/${data.id}`, state: data}} className='w-full h-full'>

@@ -41,9 +41,18 @@ function SingleProductDetails(data) {
     };
 
     const handleAddToCart = () => {
-        let carrinhoArray = localStorage.getItem('carrinho') ? setCart(JSON.parse(localStorage.getItem('carrinho'))) : setCart([]);
-        carrinhoArray.push(data.data.id);
-        localStorage.setItem('carrinho', JSON.stringify(carrinhoArray));
+        if (localStorage.getItem('carrinho') === null) {
+            localStorage.setItem('carrinho', JSON.stringify([data.data.id]));
+        } else {
+            let carro = JSON.parse(localStorage.getItem('carrinho'));
+            for (let i = 0; i < carro.length; i++) {
+                if (carro[i] === data.data.id) {
+                    return;
+                }
+            }
+            carro.push(data.data.id);
+            localStorage.setItem('carrinho', JSON.stringify(carro));
+        }
     };
     
     return (
@@ -65,7 +74,7 @@ function SingleProductDetails(data) {
                 </div>
                 <div className="flex flex-row text-center py-2">
                     {user.id !== data.data.vendedor && (
-                        <button className='transition-background whitespace-nowrap inline-flex h-10 items-center justify-center rounded-md border border-gray-800 bg-gradient-to-r from-gray-100 via-[#c7d2fe] to-[#8678f9] bg-[length:200%_200%] bg-[0%_0%] px-6 font-medium text-gray-950 duration-500 hover:bg-[100%_200%] focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-offset-2 focus:ring-offset-gray-50'>Add to Cart</button>
+                        <button onClick={handleAddToCart} className='transition-background whitespace-nowrap inline-flex h-10 items-center justify-center rounded-md border border-gray-800 bg-gradient-to-r from-gray-100 via-[#c7d2fe] to-[#8678f9] bg-[length:200%_200%] bg-[0%_0%] px-6 font-medium text-gray-950 duration-500 hover:bg-[100%_200%] focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-offset-2 focus:ring-offset-gray-50'>Add to Cart</button>
                     )}
                     {user.id === data.data.vendedor && (
                         <>

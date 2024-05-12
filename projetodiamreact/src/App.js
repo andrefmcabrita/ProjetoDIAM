@@ -7,6 +7,7 @@ import CreateProduct from "./Pages/CreateProduct.js"
 import Store from "./Pages/Store.js"
 import Search from "./Pages/Search.js"
 import UpdateProduct from "./Pages/UpdateProduct.js"
+import Carrinho from "./Pages/Carrinho.js"
 
 function App() {
     return (
@@ -19,6 +20,7 @@ function App() {
                 <Route path="/store" element={<Store />} />
                 <Route path="/search/:search" element={< Search />} />
                 <Route path="/updateproduct/:id" element={< UpdateProduct />} />
+                <Route path="/cart/" element={< Carrinho />} />
             </Routes>
         </Router>
     )
