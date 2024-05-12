@@ -1,20 +1,24 @@
 import React, { useRef, useState } from 'react';
 import axios from 'axios';
-import ProductDetails from '../Components/ProductDetails';
+import SingleProductDetails from '../Components/SingleProductDetails';
 import { useEffect } from 'react';
-import Product from '../Pages/Product';
-
 
 const SingleProduct = ({ data }) => {
-
-    const URL_OPTIONS = "http://localhost:8000/api/products/" + 1 + "/"; // data não funfa, mete o url sem id (ex:. "http://localhost:8000/api/products//")
 
     const divRef = useRef(null);
     const [productData, setProductData] = useState({});
     const [isFocused, setIsFocused] = useState(false);
     const [position, setPosition] = useState({ x: 0, y: 0 });
     const [opacity, setOpacity] = useState(0);
+    const [productId, setProductId] = useState('');
+    
+    const URL_OPTIONS = "http://localhost:8000/api/products/" + String(productId) + "/"; // data não funfa, mete o url sem id (ex:. "http://localhost:8000/api/products//")
 
+    const getProductIdFromUrl = () => {
+        const url = window.location.href;
+        const id = url.substring(url.lastIndexOf('/') + 1);
+        setProductId(id);
+    };
 
     const handleMouseMove = (e) => {
         if (!divRef.current || isFocused) return;
@@ -44,11 +48,11 @@ const SingleProduct = ({ data }) => {
     };
 
     const getProductData = async () => {
-        let formData = new FormData();
-        formData.append("id",  1);
         try {
-            axios.get(URL_OPTIONS, formData).then((response) => {
+            axios.get(URL_OPTIONS).then((response) => {
                 setProductData(response.data);
+            }).catch((error) => {
+                console.error(error);
             });
         } catch (error) {
             console.error(error);
@@ -56,8 +60,9 @@ const SingleProduct = ({ data }) => {
     };
 
     useEffect(() => {
+        getProductIdFromUrl();
         getProductData();
-    }, []);
+    }, [productId]);
 
     return (
         <div
@@ -77,7 +82,7 @@ const SingleProduct = ({ data }) => {
                 }}
             />
             <div className='flex flex-row-1 w-full justify-between py-4'>
-                <ProductDetails data={data} />
+                <SingleProductDetails data={productData} />
                 <img src='https://via.placeholder.com/200' alt='Product' className='w-72 h-auto object-cover rounded-md' />
             </div>
         </div>

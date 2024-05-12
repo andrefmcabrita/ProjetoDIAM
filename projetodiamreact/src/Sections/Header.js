@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import LoginModal from '../Components/LoginModal';
 import RegisterModal from '../Components/RegisterModal';
 import SearchBar from '../Components/SearchBar';
@@ -10,7 +11,7 @@ const HeaderAnonymous = () => {
     return (
         <header className="py-2 pt-6">
             <div className="z-50 right-0 left-0 top-0 fixed container mx-auto flex justify-around items-center bg-slate-950 h-100 py-3 w-full">
-                <h1 className="text-white text-2xl font-bold">Market</h1>
+                <Link to="/"><h1 className="text-white text-2xl font-bold">Market</h1></Link>
                 <div className="flex items-center justify-between space-x-3">
                     <SearchBar />
                     <div className="flex items-center space-x-2">
@@ -28,7 +29,7 @@ const HeaderLoggedIn = () => {
     return (
         <header className="py-2 pt-6">
             <div className="z-50 left-0 right-0 top-0 fixed container mx-auto flex justify-around items-center bg-slate-950 h-100 py-3 w-full">
-                <h1 className="text-white text-2xl font-bold">Market</h1>
+                <Link to="/"><h1 className="text-white text-2xl font-bold">Market</h1></Link>
                 <div className="flex items-center justify-between space-x-4">
                     <SearchBar />
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#ffffff" className="w-12 h-12">

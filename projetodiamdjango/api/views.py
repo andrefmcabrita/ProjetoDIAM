@@ -85,13 +85,121 @@ def createProduct(request):
     return Response("Product created", status=status.HTTP_201_CREATED)
 
 @api_view(['GET'])
-def getProduct(request):
-        try:
-            # Get the product with the id passed in the url
-            idDB = request.GET.get("id")
-            print(idDB)
-            #produto = Produto.objects.get(id=idDB)            
-            #serializer = ProdutoSerializer(produto)
-            return Response("serializer.data", status=status.HTTP_200_OK)
-        except Produto.DoesNotExist:
-            return Response("Produto não existe", status=status.HTTP_404_NOT_FOUND)
+def getProduct(request, product):
+    try:
+        # Get the product with the id passed in the url
+        idDB = product
+        logging.debug(idDB)
+        produto = Produto.objects.get(id=idDB)            
+        serializer = ProdutoSerializer(produto)
+        return Response(serializer.data, status=status.HTTP_200_OK)
+    except Produto.DoesNotExist:
+         return Response("Produto não existe", status=status.HTTP_404_NOT_FOUND)
+    
+@api_view(['DELETE'])
+def deleteProduct(request, product):
+    try:
+        # Get the product with the id passed in the url
+        idDB = product
+        logging.debug(idDB)
+        produto = Produto.objects.get(id=idDB)
+        produto.delete()
+        return Response("Produto apagado", status=status.HTTP_200_OK)
+    except Produto.DoesNotExist:
+         return Response("Produto não existe", status=status.HTTP_404_NOT_FOUND)
+
+@api_view(['PUT'])
+def updateProduct(request, product):
+    try:
+        # Get the product with the id passed in the url
+        idDB = product
+        logging.debug(idDB)
+        produto = Produto.objects.get(id=idDB)
+        logging.debug(request.PUT)
+        produto.nome = request.PUT.get('name')
+        produto.descricao = request.PUT.get('description')
+        produto.preco = request.PUT.get('price')
+        produto.categoria = request.PUT.get('category')
+        produto.link = request.PUT.get('link')
+        produto.stock = request.PUT.get('stock')
+        produto.vendedor_id = request.PUT.get('seller')
+        produto.foto = request.PUT.get('image')
+        produto.save()
+        return Response("Produto atualizado", status=status.HTTP_200_OK)
+    except Produto.DoesNotExist:
+         return Response("Produto não existe", status=status.HTTP_404_NOT_FOUND)
+
+@api_view(['GET'])
+def getProducts(request):
+    produtos = Produto.objects.all()
+    produtos = produtos[:12]
+    serializer = ProdutoSerializer(produtos, many=True)
+    return Response(serializer.data, status=status.HTTP_200_OK)
+
+@api_view(['GET'])
+def searchProducts(request , search):
+    produtos = Produto.objects.filter(nome__contains=search)
+    serializer = ProdutoSerializer(produtos, many=True)
+    return Response(serializer.data, status=status.HTTP_200_OK)
+
+@api_view(['GET'])
+def getAvaliacoes(request, product):
+    try:
+        # Get the product with the id passed in the url
+        idDB = product
+        logging.debug(idDB)
+        avaliacoes = Avaliacao.objects.filter(produto_id=idDB)
+        serializer = ProdutoSerializer(avaliacoes, many=True)
+        return Response(serializer.data, status=status.HTTP_200_OK)
+    except Produto.DoesNotExist:
+         return Response("Produto não existe", status=status.HTTP_404_NOT_FOUND)
+    
+@api_view(['POST'])
+def createAvaliacao(request):
+    logging.debug(request.POST)
+    produto = request.POST.get('produto')
+    user = request.POST.get('user')
+    rating = request.POST.get('rating')
+    comment = request.POST.get('comment')
+    avaliacao = Avaliacao(produto_id=produto, utilizador_id=user, rating=rating, comentario=comment)
+    avaliacao.save()
+    return Response("Avaliação criada", status=status.HTTP_201_CREATED)
+
+@api_view(['DELETE'])
+def deleteAvaliacao(request, avaliacao):
+    try:
+        # Get the product with the id passed in the url
+        idDB = avaliacao
+        logging.debug(idDB)
+        avaliacao = Avaliacao.objects.get(id=idDB)
+        avaliacao.delete()
+        return Response("Avaliação apagada", status=status.HTTP_200_OK)
+    except Produto.DoesNotExist:
+         return Response("Avaliação não existe", status=status.HTTP_404_NOT_FOUND)
+    
+@api_view(['PUT'])
+def updateAvaliacao(request, avaliacao):
+    try:
+        # Get the product with the id passed in the url
+        idDB = avaliacao
+        logging.debug(idDB)
+        avaliacao = Avaliacao.objects.get(id=idDB)
+        logging.debug(request.PUT)
+        avaliacao.rating = request.PUT.get('rating')
+        avaliacao.comentario = request.PUT.get('comment')
+        avaliacao.save()
+        return Response("Avaliação atualizada", status=status.HTTP_200_OK)
+    except Produto.DoesNotExist:
+         return Response("Avaliação não existe", status=status.HTTP_404_NOT_FOUND)
+
+@api_view(['GET'])
+def getAvaliacao(request, avaliacao):
+    try:
+        # Get the product with the id passed in the url
+        idDB = avaliacao
+        logging.debug(idDB)
+        avaliacao = Avaliacao.objects.get(id=idDB)
+        serializer = ProdutoSerializer(avaliacao)
+        return Response(serializer.data, status=status.HTTP_200_OK)
+    except Produto.DoesNotExist:
+         return Response("Avaliação não existe", status=status.HTTP_404_NOT_FOUND)

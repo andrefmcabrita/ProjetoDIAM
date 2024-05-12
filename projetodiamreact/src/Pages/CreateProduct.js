@@ -1,8 +1,7 @@
 import React from 'react';
 import { useState, useEffect } from 'react';
 import axios from 'axios';
-
-import ProductSubmitSell from '../Components/ProductSubmitSell.js';
+import ProductSell from '../Components/ProductSell.js';
 import { HeaderLoggedIn, HeaderAnonymous } from '../Sections/Header.js';
 import Footer from '../Sections/Footer.js';
 
@@ -45,7 +44,7 @@ function Product() {
                 {isLogged ? <HeaderLoggedIn /> : <HeaderAnonymous />}
             </div>
             <div title='Main' className="py-16 px-8 flex relative h-auto w-full bg-slate-950 justify-center">
-                <ProductSubmitSell data={user} />
+                <ProductSell data={user} />
             </div>
             <div title='Footer' className="relative h-full w-full bg-slate-950">
                 <Footer />

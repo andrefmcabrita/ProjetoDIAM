@@ -1,9 +1,8 @@
 import React, { useRef, useState } from 'react';
-import axios from 'axios';
-import ProductDetailsSubmited from './ProductDetailsSubmited';
+import ProductSellDetails from './ProductSellDetails';
 
 
-const ProductCard = ({ data }) => {
+const ProductSell = ({ data }) => {
     const divRef = useRef(null);
     const [isFocused, setIsFocused] = useState(false);
     const [position, setPosition] = useState({ x: 0, y: 0 });
@@ -54,10 +53,10 @@ const ProductCard = ({ data }) => {
                 }}
             />
             <div className='flex flex-row-1 w-full justify-between py-4'>
-                <ProductDetailsSubmited />
+                <ProductSellDetails />
             </div>
         </div>
     );
 };
 
-export default ProductCard;
+export default ProductSell;

@@ -13,6 +13,13 @@ urlpatterns = [
     # Product Operations
     path('products/<int:product>/', views.getProduct, name="product"),
     path('products/create/', views.createProduct, name="new_product"),
-    # path('products/update/<int:product>', "", name="update_product"),
-    # path('products/delete/<int:product>', "", name="delete_product"),
+    path('products/update/<int:product>/', views.updateProduct, name="update_product"),
+    path('products/delete/<int:product>/', views.deleteProduct, name="delete_product"),
+    path('products/', views.getProducts, name="products"),
+    path('products/search/<str:search>/', views.searchProducts, name="search_products"),
+    # Avaliation Operations
+    #path('avaliation/create/', views.createAvaliation, name="new_avaliation"),
+    #path('avaliation/update/<int:avaliation>/', views.updateAvaliation, name="update_avaliation"),
+    #path('avaliation/delete/<int:avaliation>/', views.deleteAvaliation, name="delete_avaliation"),
+    #path('avaliation/', views.getAvaliations, name="avaliations"),
 ]
