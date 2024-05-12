@@ -1,12 +1,13 @@
 import React, { useRef, useState } from 'react';
 import axios from 'axios';
 import ProductDetails from '../Components/ProductDetails';
-import Product from "../Pages/Product";
+import { useEffect } from 'react';
+import Product from '../Pages/Product';
 
 
 const SingleProduct = ({ data }) => {
 
-    const URL_OPTIONS = "http://localhost:8000/api/product/" + data.id + "/";
+    const URL_OPTIONS = "http://localhost:8000/api/products/" + 1 + "/"; // data não funfa, mete o url sem id (ex:. "http://localhost:8000/api/products//")
 
     const divRef = useRef(null);
     const [productData, setProductData] = useState({});
@@ -43,14 +44,20 @@ const SingleProduct = ({ data }) => {
     };
 
     const getProductData = async () => {
+        let formData = new FormData();
+        formData.append("id",  1);
         try {
-            axios.get(URL_OPTIONS).then((response) => {
+            axios.get(URL_OPTIONS, formData).then((response) => {
                 setProductData(response.data);
             });
         } catch (error) {
             console.error(error);
         }
     };
+
+    useEffect(() => {
+        getProductData();
+    }, []);
 
     return (
         <div

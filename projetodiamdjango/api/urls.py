@@ -11,7 +11,7 @@ urlpatterns = [
     path('user/logout/', views.logoutView, name="logout"),
     path('user/details/', views.getUserDetails, name="user_details"),
     # Product Operations
-    path('products/<int:product>', views.getProduct, name="product"),
+    path('products/<int:product>/', views.getProduct, name="product"),
     path('products/create/', views.createProduct, name="new_product"),
     # path('products/update/<int:product>', "", name="update_product"),
     # path('products/delete/<int:product>', "", name="delete_product"),

@@ -86,12 +86,12 @@ def createProduct(request):
 
 @api_view(['GET'])
 def getProduct(request):
-    #Ir abse de dados buscar produto com o ID
         try:
             # Get the product with the id passed in the url
-            id = request.GET.get('id')
-            produto = Produto.objects.get(id=id)            
-            serializer = ProdutoSerializer(produto, many=True)
-            return Response(serializer.data, status=status.HTTP_200_OK)
+            idDB = request.GET.get("id")
+            print(idDB)
+            #produto = Produto.objects.get(id=idDB)            
+            #serializer = ProdutoSerializer(produto)
+            return Response("serializer.data", status=status.HTTP_200_OK)
         except Produto.DoesNotExist:
             return Response("Produto não existe", status=status.HTTP_404_NOT_FOUND)
