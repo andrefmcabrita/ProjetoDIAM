@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
+import ProductCard from '../Components/ProductCard';
+import NewProductCard from '../Components/NewProductCard';
 import { HeaderLoggedIn, HeaderAnonymous } from "../Sections/Header";
 import Footer from "../Sections/Footer";
 
@@ -8,6 +10,7 @@ function Store() {
 
     const [isLogged, setIsLogged] = useState(false);
     const [user, setUser] = useState({});
+    const [products, setProducts] = useState([]);
 
     const isUserLoggedIn = async () => {
         try {
@@ -37,10 +40,23 @@ function Store() {
         }
     }
 
+    const getUserProducts = async () => {
+        try {
+            const response = await axios.get('http://localhost:8000/api/user/products/');
+            setProducts(response.data);
+        }
+        catch (error) {
+            console.error(error);
+        }
+    }
+
+
     useEffect(() => {
         getUserData();
+        getUserProducts();
     }, []);
 
+    console.log(products);
 
     return (
         <>
@@ -50,10 +66,13 @@ function Store() {
             <div title='Main' className="py-16 px-8 flex relative h-auto w-full bg-slate-950 justify-center">
                 <div className="flex flex-col items-center justify-center">
                     <h1 className="text-4xl font-bold text-white">Loja</h1>
-                    <div className="flex flex-col items-center justify-center bg-gray-800 p-4 rounded-xl w-1/2">
-                        <img src={user.avatar} alt="avatar" className="w-32 h-auto rounded-full" />
-                        <h2 className="text-2xl font-semibold text-white">{user.username}</h2>
-                        <h3 className="text-lg font-semibold text-white">{user.email}</h3>
+                    <div className="grid grid-cols-6 gap-4 mx-32 py-12">
+                        {products.map((product) => (
+                            <>
+                                <ProductCard data={product} />
+                            </>
+                        ))}
+                        <NewProductCard />
                     </div>
                 </div>
             </div>

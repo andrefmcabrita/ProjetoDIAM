@@ -53,6 +53,9 @@ const LoginModal = () => {
                 data: formData,
             }).then((response) => {
                 console.log(response);
+                if (localStorage.getItem("carrinho") === null) {
+                    localStorage.setItem("carrinho", JSON.stringify([]));
+                }
                 window.location.reload();
             });
         } catch (error) {

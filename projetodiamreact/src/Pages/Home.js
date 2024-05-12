@@ -30,7 +30,7 @@ function Home() {
         {isLogged ? <HeaderLoggedIn /> : <HeaderAnonymous />}
       </div>
       <div title='Main' className="relative h-full w-full bg-slate-950">
-          <Content />     
+          <Content filter={false} />     
       </div>
       <div title='Footer' className="relative h-full w-full bg-slate-950">
         <Footer />

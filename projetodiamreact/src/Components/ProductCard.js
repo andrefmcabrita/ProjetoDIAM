@@ -4,7 +4,6 @@ import axios from 'axios';
 
 
 const ProductCard = ({ data }) => {
-    const URL_OPTIONS = "http://127.0.0.1:8000/api/product/clicked/";
     const divRef = useRef(null);
     const [isFocused, setIsFocused] = useState(false);
     const [position, setPosition] = useState({ x: 0, y: 0 });

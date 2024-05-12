@@ -3,7 +3,7 @@ import axios from "axios";
 import { Link } from "react-router-dom";
 
 function ProductUpdateDetails(data) {
-  const URL_OPTIONS = "http://localhost:8000/api/products/update/";
+  const URL_OPTIONS = "http://localhost:8000/api/products/update/" + String(data.data.id) + "/";
 
   const [name, setName] = useState("");
   const [description, setDescription] = useState("");
@@ -49,7 +49,7 @@ function ProductUpdateDetails(data) {
       formData.append("stock", stock);
       formData.append("link", link);
       formData.append("seller", user.id);
-      //formData.append("image", image);
+      formData.append("image", image);
 
       // Get the csrf token from the cookie
       const csrftoken = document.cookie
@@ -59,7 +59,7 @@ function ProductUpdateDetails(data) {
 
       console.log(csrftoken);
 
-      const response = await axios.post(URL_OPTIONS, formData, {
+      const response = await axios.put(URL_OPTIONS, formData, {
         headers: {
           "Content-Type": "multipart/form-data",
           "X-CSRFToken": csrftoken,
@@ -81,7 +81,7 @@ function ProductUpdateDetails(data) {
               id="name"
               name="name"
               placeholder="Name"
-              value={name}
+              defaultValue={data.data.nome}
               onChange={(e) => setName(e.target.value)}
               className="bg-gray-700 border-gray-6000 placeholder-gray-400 text-white focus:ring-blue-500 focus:border-blue-500 rounded-md px-2 py-1 w-1/2 mx-1"
             />
@@ -90,7 +90,7 @@ function ProductUpdateDetails(data) {
               id="category"
               name="category"
               placeholder="Category"
-              value={category}
+              defaultValue={data.data.categoria}
               onChange={(e) => setCategory(e.target.value)}
               className="bg-gray-700 border-gray-600 placeholder-gray-400 text-white focus:ring-blue-500 focus:border-blue-500 rounded-md px-2 py-1 w-1/2 mx-1"
             />
@@ -99,7 +99,7 @@ function ProductUpdateDetails(data) {
               id="price"
               name="price"
               placeholder="Preço"
-              value={price}
+              defaultValue={data.data.preco}
               onChange={(e) => setPrice(e.target.value)}
               className="bg-gray-700 border-gray-600 placeholder-gray-400 text-white focus:ring-blue-500 focus:border-blue-500 rounded-md px-2 py-1 w-1/2 mx-1"
             />
@@ -110,7 +110,7 @@ function ProductUpdateDetails(data) {
               id="description"
               name="desciption"
               placeholder="Description"
-              value={description}
+              defaultValue={data.data.descricao}
               onChange={(e) => setDescription(e.target.value)}
               className="bg-gray-700 border-gray-600 placeholder-gray-400 text-white focus:ring-blue-500 focus:border-blue-500 rounded-md px-2 py-1 w-1/2 mx-1"
             />
@@ -130,7 +130,7 @@ function ProductUpdateDetails(data) {
               id="link"
               name="link"
               placeholder="Link"
-              value={link}
+              defaultValue={data.data.link}
               onChange={(e) => setLink(e.target.value)}
               className="bg-gray-700 border-gray-600 placeholder-gray-400 text-white focus:ring-blue-500 focus:border-blue-500 rounded-md px-2 py-1 w-full mx-1"
             />
@@ -139,7 +139,7 @@ function ProductUpdateDetails(data) {
               id="stock"
               name="stock"
               placeholder="Stock"
-              value={stock}
+              defaultValue={data.data.stock}
               onChange={(e) => setStock(e.target.value)}
               className="bg-gray-700 border-gray-600 placeholder-gray-400 text-white focus:ring-blue-500 focus:border-blue-500 rounded-md px-2 w-1/6 py-1 mx-1"
             />
@@ -150,7 +150,7 @@ function ProductUpdateDetails(data) {
               onClick={handleProductSubmit}
               className="transition-background whitespace-nowrap inline-flex h-10 items-center justify-center rounded-md border border-gray-800 bg-gradient-to-r from-gray-100 via-[#c7d2fe] to-[#8678f9] bg-[length:200%_200%] bg-[0%_0%] px-6 font-medium text-gray-950 duration-500 hover:bg-[100%_200%] focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-offset-2 focus:ring-offset-gray-50"
             >
-              Set on sale
+              Atualizar Produto
             </button>
             </Link>
           </div>

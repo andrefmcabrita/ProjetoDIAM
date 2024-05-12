@@ -1,11 +1,12 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
+import { Link } from "react-router-dom";
 
 function SingleProductDetails(data) {
 
-    const [seller, setSeller] = useState("");
     const [user, setUser] = useState('');
     const URL_DELETE = "http://localhost:8000/api/products/delete/" + String(data.data.id) + "/";
+    const [cart, setCart] = useState([]);
 
     const isUserLoggedIn = async () => {
         try {
@@ -35,9 +36,16 @@ function SingleProductDetails(data) {
     };
 
     const handleUpdate = () => {
-        window.location.href = '/update/' + data.data.id;
+        window.location.href = '/updateproduct/' + data.data.id;
+        <Link to={'/updateproduct/' + data.data.id} />;
     };
 
+    const handleAddToCart = () => {
+        let carrinhoArray = localStorage.getItem('carrinho') ? setCart(JSON.parse(localStorage.getItem('carrinho'))) : setCart([]);
+        carrinhoArray.push(data.data.id);
+        localStorage.setItem('carrinho', JSON.stringify(carrinhoArray));
+    };
+    
     return (
         <>
             <div className="w-1/2 flex flex-col justify-left">

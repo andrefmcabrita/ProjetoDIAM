@@ -15,6 +15,7 @@ export default function Dropdown() {
     try {
       const response = axios.get('http://127.0.0.1:8000/api/user/logout/').then(() => {
         console.log(response);
+        localStorage.removeItem('carrinho');
         window.location.reload();
       });
     } catch (error) {

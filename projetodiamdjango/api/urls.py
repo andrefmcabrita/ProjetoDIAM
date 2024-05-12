@@ -10,6 +10,7 @@ urlpatterns = [
     path('user/register/', views.registerView, name="register"),
     path('user/logout/', views.logoutView, name="logout"),
     path('user/details/', views.getUserDetails, name="user_details"),
+    path('user/products/', views.getUserProducts, name="update_user"),
     # Product Operations
     path('products/<int:product>/', views.getProduct, name="product"),
     path('products/create/', views.createProduct, name="new_product"),

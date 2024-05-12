@@ -1,26 +1,13 @@
 import React from 'react';
 import { useState, useEffect } from 'react';
 import axios from 'axios';
-
-import ProductSubmitSell from '../Components/ProductSubmitSell.js';
 import { HeaderLoggedIn, HeaderAnonymous } from '../Sections/Header.js';
 import Footer from '../Sections/Footer.js';
+import ProductUpdate from '../Components/ProductUpdate.js';
 
-function Product() {
+function UpdateProduct() {
 
     const [isLogged, setIsLogged] = useState(false);
-    const [productId, setProductId] = useState('');
-    const [user, setUser] = useState({});
-
-    const getProductIdFromUrl = () => {
-        const url = window.location.href;
-        const id = url.substring(url.lastIndexOf('/') + 1);
-        setProductId(id);
-    };
-
-    useEffect(() => {
-        getProductIdFromUrl();
-    }, []);
 
     const isUserLoggedIn = async () => {
         try {
@@ -37,7 +24,6 @@ function Product() {
         isUserLoggedIn();
     }, []);
 
-    
 
     return (
         <>
@@ -45,7 +31,7 @@ function Product() {
                 {isLogged ? <HeaderLoggedIn /> : <HeaderAnonymous />}
             </div>
             <div title='Main' className="py-16 px-8 flex relative h-auto w-full bg-slate-950 justify-center">
-                <ProductUpdate data={user} />
+                <ProductUpdate />
             </div>
             <div title='Footer' className="relative h-full w-full bg-slate-950">
                 <Footer />
@@ -55,4 +41,4 @@ function Product() {
 }
 
 
-export default Product;
+export default UpdateProduct;

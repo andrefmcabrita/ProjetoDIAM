@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-impor
+import { useParams } from 'react-router-dom';
 import axios from 'axios';
 
 import Content from '../Sections/HomeContent.js';
@@ -24,22 +24,22 @@ function Search() {
 
   const getSearchFromUrl = () => {
     const url = window.location.href;
-    const search = url.split('/')[-1];
+    const search = url.split('/').slice(-1);
     setSearch(search);
   }
 
-  useEffect(() => {
+  useEffect( () => {
     getSearchFromUrl();
     isUserLoggedIn();
   }, []);
-
+  
   return (
     <>
       <div title='Header' className="relative h-full w-full bg-slate-950">
         {isLogged ? <HeaderLoggedIn /> : <HeaderAnonymous />}
       </div>
       <div title='Main' className="relative h-full w-full bg-slate-950">
-        <Content filter={true} />
+        <Content filter={search} />
       </div>
       <div title='Footer' className="relative h-full w-full bg-slate-950">
         <Footer />

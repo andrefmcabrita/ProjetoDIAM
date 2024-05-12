@@ -64,6 +64,13 @@ def getUserDetails(request):
     serializer = UtilizadorSerializer(user)
     return Response(serializer.data, status=status.HTTP_200_OK)
 
+@api_view(['GET'])
+def getUserProducts(request):
+    user = Utilizador.objects.get(user=request.user)
+    produtos = Produto.objects.filter(vendedor=user)
+    serializer = ProdutoSerializer(produtos, many=True)
+    return Response(serializer.data, status=status.HTTP_200_OK)
+
 @api_view(['POST'])
 @csrf_exempt
 def createProduct(request):
@@ -113,17 +120,24 @@ def updateProduct(request, product):
     try:
         # Get the product with the id passed in the url
         idDB = product
-        logging.debug(idDB)
+        logging.debug(request.POST)
         produto = Produto.objects.get(id=idDB)
-        logging.debug(request.PUT)
-        produto.nome = request.PUT.get('name')
-        produto.descricao = request.PUT.get('description')
-        produto.preco = request.PUT.get('price')
-        produto.categoria = request.PUT.get('category')
-        produto.link = request.PUT.get('link')
-        produto.stock = request.PUT.get('stock')
-        produto.vendedor_id = request.PUT.get('seller')
-        produto.foto = request.PUT.get('image')
+        if request.POST.get('name') != None and request.POST.get('name') != "":
+            produto.nome = request.POST.get('name')
+        if request.POST.get('description') != None and request.POST.get('description') != "":
+            produto.descricao = request.POST.get('description')
+        if request.POST.get('price') != None and request.POST.get('price') != "":
+            produto.preco = request.POST.get('price')
+        if request.POST.get('category') != None and request.POST.get('category') != "":
+            produto.categoria = request.POST.get('category')
+        if request.POST.get('link') != None and request.POST.get('link') != "":
+            produto.link = request.POST.get('link')
+        if request.POST.get('stock') != None and request.POST.get('stock') != "":
+            produto.stock = request.POST.get('stock')
+        if request.POST.get('seller') != None and request.POST.get('seller') != "":
+            produto.vendedor_id = request.POST.get('seller')
+        if request.POST.get('image') != None and request.POST.get('image') != "":
+            produto.foto = request.POST.get('image')
         produto.save()
         return Response("Produto atualizado", status=status.HTTP_200_OK)
     except Produto.DoesNotExist:
