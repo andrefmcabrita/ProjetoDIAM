@@ -8,12 +8,8 @@ function classNames(...classes) {
 
 // funcao de onClick para trocar de "páginas"?????
 
-export default function Dropdown({ section2, change2 }) {
+export default function Dropdown() {
 
-  const changePage = () => {
-    const newPage = "product";
-    change2(newPage);
-  }
 
   const logout = () => {
     try {
@@ -48,7 +44,7 @@ export default function Dropdown({ section2, change2 }) {
             <Menu.Item>
               {({ active }) => (
                 <a
-                  href="#"
+                  href="/profile"
                   className={classNames(
                     active ? 'bg-gray-100 text-gray-900' : 'text-gray-700',
                     'block px-4 py-2 text-sm'
@@ -61,21 +57,7 @@ export default function Dropdown({ section2, change2 }) {
             <Menu.Item>
               {({ active }) => (
                 <a
-                  href="#"
-                  className={classNames(
-                    active ? 'bg-gray-100 text-gray-900' : 'text-gray-700',
-                    'block px-4 py-2 text-sm'
-                  )}
-                >
-                  Encomendas
-                </a>
-              )}
-            </Menu.Item>
-            <Menu.Item>
-              {({ active }) => (
-                <a
-                  href="#"
-                  onClick={changePage}
+                  href="/store"
                   className={classNames(
                     active ? 'bg-gray-100 text-gray-900' : 'text-gray-700',
                     'block px-4 py-2 text-sm'

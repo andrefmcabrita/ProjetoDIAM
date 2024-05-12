@@ -1,14 +1,19 @@
 import React, { useRef, useState } from 'react';
 import axios from 'axios';
 import ProductDetails from '../Components/ProductDetails';
+import Product from "../Pages/Product";
 
 
-const ProductCard = ({ data }) => {
-    const URL_OPTIONS = "http://127.0.0.1:8000/api/product/clicked/";
+const SingleProduct = ({ data }) => {
+
+    const URL_OPTIONS = "http://localhost:8000/api/product/" + data.id + "/";
+
     const divRef = useRef(null);
+    const [productData, setProductData] = useState({});
     const [isFocused, setIsFocused] = useState(false);
     const [position, setPosition] = useState({ x: 0, y: 0 });
     const [opacity, setOpacity] = useState(0);
+
 
     const handleMouseMove = (e) => {
         if (!divRef.current || isFocused) return;
@@ -37,8 +42,14 @@ const ProductCard = ({ data }) => {
         setOpacity(0);
     };
 
-    const handleClick = async (e) => {
-        // Atualizar variável global pra atualizar a página para Producto
+    const getProductData = async () => {
+        try {
+            axios.get(URL_OPTIONS).then((response) => {
+                setProductData(response.data);
+            });
+        } catch (error) {
+            console.error(error);
+        }
     };
 
     return (
@@ -49,8 +60,7 @@ const ProductCard = ({ data }) => {
             onBlur={handleBlur}
             onMouseEnter={handleMouseEnter}
             onMouseLeave={handleMouseLeave}
-            onClick={handleClick}
-            className='relative flex h-full w-full items-center justify-center overflow-hidden rounded-xl border border-gray-800 bg-gradient-to-r from-black to-gray-950 px-4 py-4 shadow-2xl hover:cursor-pointer'
+            className='relative flex h-80 w-1/2 items-center justify-center overflow-hidden rounded-xl border border-gray-800 bg-gradient-to-r from-black to-gray-950 px-4 py-4 shadow-2xl hover:cursor-pointer'
         >
             <div
                 className='pointer-events-none absolute -inset-px opacity-0 transition duration-300 py-4 px-4'
@@ -60,11 +70,11 @@ const ProductCard = ({ data }) => {
                 }}
             />
             <div className='flex flex-row-1 w-full justify-between py-4'>
-                <ProductDetails />
+                <ProductDetails data={data} />
                 <img src='https://via.placeholder.com/200' alt='Product' className='w-72 h-auto object-cover rounded-md' />
             </div>
         </div>
     );
 };
 
-export default ProductCard;
+export default SingleProduct;

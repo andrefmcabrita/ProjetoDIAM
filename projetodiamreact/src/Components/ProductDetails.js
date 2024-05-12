@@ -2,20 +2,30 @@ import React, { useState } from "react";
 
 function ProductDetails(data) {
 
+    const URL_OPTIONS = "http://127.0.0.1:8000/api/product/<int:product>";
+
     const [product, setProduct] = useState({
-        name: "Produto",
+        name: data.name,
         description: "This is a product description. It should be a little longer than the name of the product.",
         category: "Categoria",
         price: "10",
         seller: "Jorge"
     });
 
+    /*const [name, setName] = useState("");
+    const [description, setDescription] = useState("");
+    const [category, setCategory] = useState("");
+    const [price, setPrice] = useState("");
+    const [stock, setStock] = useState("");
+    const [link, setLink] = useState("");
+    const [seller, setSeller] = useState("");*/
+
     return (
         <>
             <div className="w-1/2 flex flex-col justify-left">
                 <div>
                     <div className="text-left pt-0 px-2 flex flex-row justify-between">
-                        <p className="text-2xl font-bold text-gray-50 sm:text-2xl py-2">{product.name}</p>
+                        <p className="text-2xl font-bold text-gray-50 sm:text-2xl py-2">{data.data}</p>
                         <p className="text-2xl font-medium text-gray-50 sm:text-1xl py-2">{product.price}€</p>
                     </div>
                     <div className=" pb-8 px-2">

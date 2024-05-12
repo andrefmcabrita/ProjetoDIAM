@@ -1,4 +1,5 @@
 import React, { useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import axios from 'axios';
 
 
@@ -51,17 +52,19 @@ const ProductCard = ({ data }) => {
             onClick={handleClick}
             className='relative flex h-full w-full items-center justify-center overflow-hidden rounded-xl border border-gray-800 bg-gradient-to-r from-black to-gray-950 px-4 py-4 shadow-2xl hover:cursor-pointer'
         >
-            <div
-                className='pointer-events-none absolute -inset-px opacity-0 transition duration-300'
-                style={{
-                    opacity,
-                    background: `radial-gradient(600px circle at ${position.x}px ${position.y}px, rgba(255,182,255,.1), transparent 40%)`,
-                }}
-            />
-            <div className='flex-col-1 w-full'>
-                <img src='https://via.placeholder.com/200' alt='Product' className='w-full h-full object-cover rounded-md' />
-                <p className="text-2xl font-semibold text-white text-center pt-2">{data}</p>
-            </div>
+            <Link to={{pathname: `/product/${data.id}`, state: data}} className='w-full h-full'>
+                <div
+                    className='pointer-events-none absolute -inset-px opacity-0 transition duration-300'
+                    style={{
+                        opacity,
+                        background: `radial-gradient(600px circle at ${position.x}px ${position.y}px, rgba(255,182,255,.1), transparent 40%)`,
+                    }}
+                />
+                <div className='flex-col-1 w-full'>
+                    <img src='https://via.placeholder.com/200' alt='Product' className='w-full h-full object-cover rounded-md' />
+                    <p className="text-2xl font-semibold text-white text-center pt-2">{data.name}</p>
+                </div>
+            </Link>
         </div>
     );
 };

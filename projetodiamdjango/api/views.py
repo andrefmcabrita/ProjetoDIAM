@@ -1,6 +1,7 @@
+import logging
 from rest_framework.decorators import api_view
 from django.views.decorators.csrf import csrf_exempt
-import time
+import hashlib
 from rest_framework.response import Response
 from rest_framework import status
 from django.shortcuts import render
@@ -9,7 +10,6 @@ from django.contrib.auth import authenticate, login, logout
 from django.http import HttpResponse
 from .models import Utilizador, Produto, Avaliacao
 from .serializers import ProdutoSerializer, UserSerializer, UtilizadorSerializer
-import logging
 # Create your views here.
 
 def APIOverview(request):
@@ -65,13 +65,33 @@ def getUserDetails(request):
     return Response(serializer.data, status=status.HTTP_200_OK)
 
 @api_view(['POST'])
+@csrf_exempt
 def createProduct(request):
+    logging.debug(request.POST)
+    # Generate a id for the product using the name, description and seller
+    ok = request.POST.get('name') + request.POST.get('description') + request.POST.get('seller')
+    id = hashlib.md5(ok.encode()).hexdigest()
+    id = ''.join([i for i in id if not i.isalpha()])
     name = request.POST.get('name')
     description = request.POST.get('description')
     price = request.POST.get('price')
     category = request.POST.get('category')
     link = request.POST.get('link')
     stock = request.POST.get('stock')
-    produto = Produto(nome=name, descricao=description, preco=price, categoria=category, stock = stock, link = link)
+    seller = Utilizador.objects.get(user=request.user)
+    image = request.POST.get('image')
+    produto = Produto(id=id, nome=name, descricao=description, preco=price, categoria=category, stock=stock, link=link, vendedor=seller, foto=image)
     produto.save()
     return Response("Product created", status=status.HTTP_201_CREATED)
+
+@api_view(['GET'])
+def getProduct(request):
+    #Ir abse de dados buscar produto com o ID
+        try:
+            # Get the product with the id passed in the url
+            id = request.GET.get('id')
+            produto = Produto.objects.get(id=id)            
+            serializer = ProdutoSerializer(produto, many=True)
+            return Response(serializer.data, status=status.HTTP_200_OK)
+        except Produto.DoesNotExist:
+            return Response("Produto não existe", status=status.HTTP_404_NOT_FOUND)

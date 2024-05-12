@@ -55,7 +55,6 @@ const ProductCard = ({ data }) => {
             />
             <div className='flex flex-row-1 w-full justify-between py-4'>
                 <ProductDetailsSubmited />
-                <img src='https://via.placeholder.com/200' alt='Product' className='w-72 h-auto object-cover rounded-md' />
             </div>
         </div>
     );

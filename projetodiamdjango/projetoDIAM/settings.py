@@ -25,7 +25,7 @@ SECRET_KEY = 'django-insecure-g%&5v#f^lcg=s6x=_iug3)&4um7vlk)o4h-ea@^8hq(=_8lnr0
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ["http://localhost", "http://127.0.0.1", "http://localhost:3000", "http://127.0.0.1:3000", "localhost", "127.0.0.1"]
 
 
 # Application definition
@@ -58,6 +58,7 @@ CORS_ALLOWED_ORIGINS = ["http://localhost:3000", "http://127.0.0.1:3000",]
 CORS_ALLOW_CREDENTIALS = True
 SESSION_COOKIE_SAMESITE = 'None'
 SESSION_COOKIE_SECURE = True
+CSRF_TRUSTED_ORIGINS = ["http://localhost:3000", "http://127.0.0.1:3000",]
 
 ROOT_URLCONF = 'projetoDIAM.urls'
 

@@ -24,7 +24,7 @@ function Content() {
         <div className="grid grid-cols-6 gap-4 mx-32">
           {products.map((product) => (
             <>
-              <ProductCard data={product.name} />
+              <ProductCard data={product} />
             </>
           ))}
         </div>
