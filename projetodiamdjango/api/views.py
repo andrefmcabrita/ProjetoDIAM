@@ -69,18 +69,18 @@ def getUserDetails(request):
 def createProduct(request):
     logging.debug(request.POST)
     # Generate a id for the product using the name, description and seller
-    ok = request.POST.get('name') + request.POST.get('description') + request.POST.get('seller')
-    id = hashlib.md5(ok.encode()).hexdigest()
-    id = ''.join([i for i in id if not i.isalpha()])
+    #ok = request.POST.get('name') + request.POST.get('description') + request.POST.get('seller')
+    #id = hashlib.md5(ok.encode()).hexdigest()
+    #id = ''.join([i for i in id if not i.isalpha()])
     name = request.POST.get('name')
     description = request.POST.get('description')
     price = request.POST.get('price')
     category = request.POST.get('category')
     link = request.POST.get('link')
     stock = request.POST.get('stock')
-    seller = Utilizador.objects.get(user=request.user)
+    seller = request.POST.get('seller')
     image = request.POST.get('image')
-    produto = Produto(id=id, nome=name, descricao=description, preco=price, categoria=category, stock=stock, link=link, vendedor=seller, foto=image)
+    produto = Produto(nome=name, descricao=description, preco=price, categoria=category, stock=stock, link=link, vendedor_id=seller, foto=image)
     produto.save()
     return Response("Product created", status=status.HTTP_201_CREATED)
 
