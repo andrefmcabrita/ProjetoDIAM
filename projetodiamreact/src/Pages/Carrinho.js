@@ -1,5 +1,4 @@
 import React from 'react';
-import Cart from '../Components/Cart';
 import { HeaderLoggedIn, HeaderAnonymous } from "../Sections/Header";
 import Footer from "../Sections/Footer";
 import { useState, useEffect } from "react";
@@ -22,10 +21,16 @@ const Carrinho = () => {
     }
   }
 
-  const csrftoken = document.cookie
-    .split("; ")
-    .find((row) => row.startsWith("csrftoken="))
-    .split("=")[1];
+  let csrftoken;
+
+  try {
+    csrftoken = document.cookie
+      .split("; ")
+      .find((row) => row.startsWith("csrftoken="))
+      .split("=")[1];
+  } catch (error) {
+    console.error(error);
+  }
 
   const getCartProducts = async () => {
     try {

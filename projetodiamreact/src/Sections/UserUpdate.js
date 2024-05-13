@@ -1,18 +1,18 @@
 import React, { useRef, useState } from 'react';
 import axios from 'axios';
-import ProductUpdateDetails from '../Components/ProductUpdateDetails';
+import UserUpdateDetails from '../Components/UserUpdateDetails';
 import { useEffect } from 'react';
 
 
-const ProductCard = ({ data }) => {
+const UserUpdate = ({ data }) => {
     const divRef = useRef(null);
     const [isFocused, setIsFocused] = useState(false);
     const [position, setPosition] = useState({ x: 0, y: 0 });
     const [opacity, setOpacity] = useState(0);
 
     const [productId, setProductId] = useState('');
-    const [productData, setProductData] = useState({});
-    const URL_OPTIONS = "http://localhost:8000/api/products/" + String(productId) + "/"; // data não funfa, mete o url sem id (ex:. "http://localhost:8000/api/products//")
+    const [userData, setUserData] = useState({});
+    const URL_OPTIONS = "http://localhost:8000/api/user/details/";
 
     const getProductIdFromUrl = () => {
         const url = window.location.href;
@@ -47,10 +47,10 @@ const ProductCard = ({ data }) => {
         setOpacity(0);
     };
 
-    const getProductData = async () => {
+    const getUserData = async () => {
         try {
             axios.get(URL_OPTIONS).then((response) => {
-                setProductData(response.data);
+                setUserData(response.data);
             }).catch((error) => {
                 console.error(error);
             });
@@ -61,8 +61,8 @@ const ProductCard = ({ data }) => {
 
     useEffect(() => {
         getProductIdFromUrl();
-        getProductData();
-    }, [productId]);
+        getUserData();
+    }, []);
 
     return (
         <div
@@ -82,10 +82,10 @@ const ProductCard = ({ data }) => {
                 }}
             />
             <div className='flex flex-row-1 w-full justify-between py-4'>
-                <ProductUpdateDetails data={productData} />
+                <UserUpdateDetails data={userData} />
             </div>
         </div>
     );
 };
 
-export default ProductCard;
+export default UserUpdate;

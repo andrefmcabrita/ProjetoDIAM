@@ -53,7 +53,7 @@ const BigProductCard = ({ data }) => {
                 }}
             />
             <div className='flex-col-1 w-full'>
-                <img src='https://via.placeholder.com/200' alt='Product' className='w-full h-full object-cover rounded-md' />
+                <img src='https://images.rawpixel.com/image_800/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTEyL3JtNjA3LTNkYmQtc2NlbmUwNC1hLW1vY2t1cF8zLmpwZw.jpg' alt='Product' className='w-full h-full object-cover rounded-md' />
                 <p class="text-2xl font-semibold text-white text-center pt-2">{data}</p>
             </div>
         </div>

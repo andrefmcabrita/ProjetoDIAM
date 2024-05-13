@@ -72,7 +72,7 @@ const SingleProduct = ({ data }) => {
             onBlur={handleBlur}
             onMouseEnter={handleMouseEnter}
             onMouseLeave={handleMouseLeave}
-            className='relative flex h-80 w-1/2 items-center justify-center overflow-hidden rounded-xl border border-gray-800 bg-gradient-to-r from-black to-gray-950 px-4 py-4 shadow-2xl hover:cursor-pointer'
+            className='relative flex h-80 w-full items-center justify-center overflow-hidden rounded-xl border border-gray-800 bg-gradient-to-r from-black to-gray-950 px-4 py-4 shadow-2xl hover:cursor-pointer my-4'
         >
             <div
                 className='pointer-events-none absolute -inset-px opacity-0 transition duration-300 py-4 px-4'
@@ -83,7 +83,7 @@ const SingleProduct = ({ data }) => {
             />
             <div className='flex flex-row-1 w-full justify-between py-4'>
                 <SingleProductDetails data={productData} />
-                <img src='https://via.placeholder.com/200' alt='Product' className='w-72 h-auto object-cover rounded-md' />
+                <img src='https://images.rawpixel.com/image_800/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTEyL3JtNjA3LTNkYmQtc2NlbmUwNC1hLW1vY2t1cF8zLmpwZw.jpg' alt='Product' className='w-72 h-auto object-cover rounded-md' />
             </div>
         </div>
     );

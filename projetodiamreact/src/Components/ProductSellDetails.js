@@ -12,6 +12,7 @@ function ProductSellDetails(data) {
   const [stock, setStock] = useState("");
   const [link, setLink] = useState("");
   const [image, setImage] = useState(null);
+  const [imageToSend, setImageToSend] = useState(null);
   const [user, setUser] = useState(false);
 
   const isUserLoggedIn = async () => {
@@ -31,16 +32,12 @@ function ProductSellDetails(data) {
 
   const handleImageChange = (e) => {
     setImage(URL.createObjectURL(e.target.files[0]));
-  };
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    // Here you can handle the submission of the image
-    console.log(image);
+    setImageToSend(e.target.files[0]);
   };
 
   const handleProductSubmit = async () => {
     try {
+
       let formData = new FormData();
       formData.append("name", name);
       formData.append("description", description);
@@ -49,7 +46,7 @@ function ProductSellDetails(data) {
       formData.append("stock", stock);
       formData.append("link", link);
       formData.append("seller", user.id);
-      //formData.append("image", image);
+      formData.append("image", imageToSend);
 
       // Get the csrf token from the cookie
       const csrftoken = document.cookie
@@ -73,7 +70,7 @@ function ProductSellDetails(data) {
 
   return (
     <>
-      <div className="w-1/2 flex flex-col justify-left">
+      <div className="w-full flex flex-col justify-left">
         <div>
           <div className="text-left pt-0 px-2 flex flex-row justify-between">
             <input
@@ -143,6 +140,18 @@ function ProductSellDetails(data) {
               onChange={(e) => setStock(e.target.value)}
               className="bg-gray-700 border-gray-600 placeholder-gray-400 text-white focus:ring-blue-500 focus:border-blue-500 rounded-md px-2 w-1/6 py-1 mx-1"
             />
+              <input className="color-red-500"
+                type="file"
+                accept="image/*"
+                onChange={handleImageChange}
+              />
+              {image && (
+                <img
+                  src={image}
+                  alt="Product"
+                  className="w-72 h-auto object-cover rounded-md"
+                />
+              )}
           </div>
           <div className="flex flex-row text-center py-2">
             <Link to="/">
@@ -155,23 +164,6 @@ function ProductSellDetails(data) {
             </Link>
           </div>
         </div>
-      </div>
-      <div>
-        <form onSubmit={handleSubmit}>
-          <input className="color-red-500"
-            type="file"
-            accept="image/*"
-            onChange={handleImageChange}
-          />
-          {image && (
-            <img
-              src={image}
-              alt="Product"
-              className="w-72 h-auto object-cover rounded-md"
-            />
-          )}
-          <button type="submit">Submeter Imagem</button>
-        </form>
       </div>
     </>
   );

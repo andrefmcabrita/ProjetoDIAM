@@ -6,6 +6,7 @@ urlpatterns = [
     path('', views.APIOverview, name="api"),
     # User Operations
     path('user/', views.getUser, name="user"),
+    path('user/<int:idSeller>/', views.getUserById, name="sellerById"),
     path('user/login/', views.loginView, name="login"),
     path('user/register/', views.registerView, name="register"),
     path('user/logout/', views.logoutView, name="logout"),
@@ -21,8 +22,8 @@ urlpatterns = [
     path('products/search/<str:search>/', views.searchProducts, name="search_products"),
     path('products/cart/', views.getCart, name="cart"),
     # Avaliation Operations
-    #path('avaliation/create/', views.createAvaliation, name="new_avaliation"),
+    path('avaliacao/create/', views.createAvaliacao, name="new_avaliation"),
     #path('avaliation/update/<int:avaliation>/', views.updateAvaliation, name="update_avaliation"),
-    #path('avaliation/delete/<int:avaliation>/', views.deleteAvaliation, name="delete_avaliation"),
-    #path('avaliation/', views.getAvaliations, name="avaliations"),
+    path('avaliation/delete/<int:avaliation>/', views.deleteAvaliacao, name="delete_avaliation"),
+    path('avaliation/<int:avaliation>/', views.getAvaliacoes, name="avaliations"),
 ]

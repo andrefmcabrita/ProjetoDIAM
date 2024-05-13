@@ -2,17 +2,22 @@ import React, { useState, useEffect } from "react";
 import axios from "axios";
 import { Link } from "react-router-dom";
 
-function ProductUpdateDetails(data) {
-  const URL_OPTIONS = "http://localhost:8000/api/user/update/" + String(data.data.id) + "/";
+function UserUpdateDetails(data) {
+  const URL_OPTIONS = "http://localhost:8000/api/user/update/";
 
   const [name, setName] = useState("");
-  const [description, setDescription] = useState("");
-  const [category, setCategory] = useState("");
-  const [price, setPrice] = useState("");
-  const [stock, setStock] = useState("");
-  const [link, setLink] = useState("");
+  const [password, setPassword] = useState("");
+  const [genero, setGenero] = useState("");
+  const [data_nascimento, setDataNascimento] = useState("");
+  const [telefone, setTelefone] = useState("");
+  const [email, setEmail] = useState("");
+  const [foto, setFoto] = useState("");
+  const [endereco, setEndereco] = useState("");
+  const [cidade, setCidade] = useState("");
+  const [pais, setPais] = useState("");
+  const [codigo_postal, setCodigoPostal] = useState("");
+  const [user, setUser] = useState(null);
   const [image, setImage] = useState(null);
-  const [user, setUser] = useState(false);
 
   const isUserLoggedIn = async () => {
     try {
@@ -29,6 +34,12 @@ function ProductUpdateDetails(data) {
     isUserLoggedIn();
   }, []);
 
+  try {
+    console.log(user.username);
+  } catch (error) {
+    console.error(error);
+  }
+
   const handleImageChange = (e) => {
     setImage(URL.createObjectURL(e.target.files[0]));
   };
@@ -39,17 +50,20 @@ function ProductUpdateDetails(data) {
     console.log(image);
   };
 
-  const handleProductSubmit = async () => {
+  const handleUpdateUser = async () => {
     try {
       let formData = new FormData();
       formData.append("name", name);
-      formData.append("description", description);
-      formData.append("category", category);
-      formData.append("price", price);
-      formData.append("stock", stock);
-      formData.append("link", link);
-      formData.append("seller", user.id);
-      formData.append("image", image);
+      formData.append("password", password);
+      formData.append("email", email);
+      formData.append("genero", genero);
+      formData.append("data_nascimento", data_nascimento);
+      formData.append("telefone", telefone);
+      formData.append("foto", foto);
+      formData.append("endereco", endereco);
+      formData.append("cidade", cidade);
+      formData.append("pais", pais);
+      formData.append("codigo_postal", codigo_postal);
 
       // Get the csrf token from the cookie
       const csrftoken = document.cookie
@@ -80,78 +94,102 @@ function ProductUpdateDetails(data) {
               type="text"
               id="name"
               name="name"
-              placeholder="Name"
-              defaultValue={data.data.nome}
+              placeholder="Name"              
+              defaultValue={user ? user.username : data.data.name}
               onChange={(e) => setName(e.target.value)}
               className="bg-gray-700 border-gray-6000 placeholder-gray-400 text-white focus:ring-blue-500 focus:border-blue-500 rounded-md px-2 py-1 w-1/2 mx-1"
             />
+          </div>
+          <div className="text-left pt-0 px-2 flex flex-row justify-between">
             <input
               type="text"
-              id="category"
-              name="category"
-              placeholder="Category"
-              defaultValue={data.data.categoria}
-              onChange={(e) => setCategory(e.target.value)}
+              id="genero"
+              name="genero"
+              placeholder="Genero"
+              defaultValue={data.data.genero}
+              onChange={(e) => setGenero(e.target.value)}
               className="bg-gray-700 border-gray-600 placeholder-gray-400 text-white focus:ring-blue-500 focus:border-blue-500 rounded-md px-2 py-1 w-1/2 mx-1"
             />
+          </div>
+          <div className="text-left pt-0 px-2 flex flex-row justify-between">
+
+            <input
+              type="date"
+              id="data_nascimento"
+              name="data_nascimento"
+              placeholder="Data de Nascimento"
+              defaultValue={data.data.data_nascimento}
+              onChange={(e) => setDataNascimento(e.target.value)}
+              className="bg-gray-700 border-gray-600 placeholder-gray-400 text-white focus:ring-blue-500 focus:border-blue-500 rounded-md px-2 py-1 w-1/2 mx-1"
+            />
+          </div>
+          <div className="text-left pt-0 px-2 flex flex-row justify-between">
             <input
               type="number"
-              id="price"
-              name="price"
-              placeholder="Preço"
-              defaultValue={data.data.preco}
-              onChange={(e) => setPrice(e.target.value)}
+              id="telefone"
+              name="telefone"
+              placeholder="Telefone"
+              defaultValue={data.data.telefone}
+              onChange={(e) => setTelefone(e.target.value)}
               className="bg-gray-700 border-gray-600 placeholder-gray-400 text-white focus:ring-blue-500 focus:border-blue-500 rounded-md px-2 py-1 w-1/2 mx-1"
             />
           </div>
-          <div className=" pb-8 px-2 pt-4">
+          <div className="text-left pt-0 px-2 flex flex-row justify-between">
+          </div>
+          <div className="text-left pt-0 px-2 flex flex-row justify-between">
             <input
               type="text"
-              id="description"
-              name="desciption"
-              placeholder="Description"
-              defaultValue={data.data.descricao}
-              onChange={(e) => setDescription(e.target.value)}
+              id="endereco"
+              name="endereco"
+              placeholder="Endereco"
+              defaultValue={data.data.endereco}
+              onChange={(e) => setEndereco(e.target.value)}
               className="bg-gray-700 border-gray-600 placeholder-gray-400 text-white focus:ring-blue-500 focus:border-blue-500 rounded-md px-2 py-1 w-1/2 mx-1"
             />
           </div>
-          <div className="flex flex-row text-center items-center py-2">
-            <p className="text-2xl font-semibold text-gray-50 sm:text-1xl py-2 mx-2">
-              Sold by:
-            </p>
-            <p className="text-2xl font-medium text-gray-50 sm:text-1xl py-2">
-              {user.username}
-            </p>{" "}
-            {/* Meter varivável global utilizador */}
-          </div>
-          <div className="flex flex-row text-center items-center py-2">
+          <div className="text-left pt-0 px-2 flex flex-row justify-between">
+
             <input
               type="text"
-              id="link"
-              name="link"
-              placeholder="Link"
-              defaultValue={data.data.link}
-              onChange={(e) => setLink(e.target.value)}
-              className="bg-gray-700 border-gray-600 placeholder-gray-400 text-white focus:ring-blue-500 focus:border-blue-500 rounded-md px-2 py-1 w-full mx-1"
+              id="cidade"
+              name="cidade"
+              placeholder="Cidade"
+              defaultValue={data.data.cidade}
+              onChange={(e) => setCidade(e.target.value)}
+              className="bg-gray-700 border-gray-600 placeholder-gray-400 text-white focus:ring-blue-500 focus:border-blue-500 rounded-md px-2 py-1 w-1/2 mx-1"
             />
+          </div>
+          <div className="text-left pt-0 px-2 flex flex-row justify-between">
             <input
-              type="number"
-              id="stock"
-              name="stock"
-              placeholder="Stock"
-              defaultValue={data.data.stock}
-              onChange={(e) => setStock(e.target.value)}
-              className="bg-gray-700 border-gray-600 placeholder-gray-400 text-white focus:ring-blue-500 focus:border-blue-500 rounded-md px-2 w-1/6 py-1 mx-1"
+              type="text"
+              id="pais"
+              name="pais"
+              placeholder="Pais"
+              defaultValue={data.data.pais}
+              onChange={(e) => setPais(e.target.value)}
+              className="bg-gray-700 border-gray-600 placeholder-gray-400 text-white focus:ring-blue-500 focus:border-blue-500 rounded-md px-2 py-1 w-1/2 mx-1"
+            />
+          </div>
+          <div className="text-left pt-0 px-2 flex flex-row justify-between">
+
+            <input
+              type="text"
+              id="codigo_postal"
+              name="codigo_postal"
+              placeholder="Codigo Postal"
+              defaultValue={data.data.codigo_postal}
+              onChange={(e) => setCodigoPostal(e.target.value)}
+              className="bg-gray-700 border-gray-600 placeholder-gray-400 text-white focus:ring-blue-500 focus:border-blue-500 rounded-md px-2 py-1 w-1/2 mx-1"
             />
           </div>
           <div className="flex flex-row text-center py-2">
             <Link to="/">
-            <button
-              onClick={handleProductSubmit}
-              className="transition-background whitespace-nowrap inline-flex h-10 items-center justify-center rounded-md border border-gray-800 bg-gradient-to-r from-gray-100 via-[#c7d2fe] to-[#8678f9] bg-[length:200%_200%] bg-[0%_0%] px-6 font-medium text-gray-950 duration-500 hover:bg-[100%_200%] focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-offset-2 focus:ring-offset-gray-50"
-            >
-              Atualizar Produto
-            </button>
+              <button
+                onClick={handleUpdateUser}
+                className="transition-background whitespace-nowrap inline-flex h-10 items-center justify-center rounded-md border border-gray-800 bg-gradient-to-r from-gray-100 via-[#c7d2fe] to-[#8678f9] bg-[length:200%_200%] bg-[0%_0%] px-6 font-medium text-gray-950 duration-500 hover:bg-[100%_200%] focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-offset-2 focus:ring-offset-gray-50"
+              >
+                Atualizar Utilizador
+              </button>
             </Link>
           </div>
         </div>
@@ -166,7 +204,7 @@ function ProductUpdateDetails(data) {
           {image && (
             <img
               src={image}
-              alt="Product"
+              alt="User Image"
               className="w-72 h-auto object-cover rounded-md"
             />
           )}
@@ -177,4 +215,4 @@ function ProductUpdateDetails(data) {
   );
 }
 
-export default ProductUpdateDetails;
+export default UserUpdateDetails;
